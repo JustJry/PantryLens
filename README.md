@@ -11,9 +11,10 @@
 ## 第一次启动
 
 1. **完整解压 ZIP**，进入含有 `server.py` 的文件夹。Windows 建议解压到较短的路径，如 `D:\PantryLens_Web`。请勿直接在压缩包内运行，也不要直接打开 HTML。
-2. 准备 **64 位 Python 3.12**（也支持 3.11）和 curl。可从 [Python 官网](https://www.python.org/downloads/) 安装 Python，Windows 安装时勾选 `Add python.exe to PATH`。Linux 还需要对应版本的 venv 模块。
-3. 按下表启动。首次运行会在当前目录创建独立的 `.venv` 环境、安装依赖、校验 LoRA 并下载约 **8.9 GB** 的官方基座。请保持联网，预留约 20 GB 可用磁盘空间，安装 CUDA 依赖时可能需要更多。
-4. 看到「PantryLens 已就绪」后，浏览器会打开 [http://127.0.0.1:7860/](http://127.0.0.1:7860/)。也可以手动访问这个地址。**使用期间请保持启动窗口开启**。
+2. **从 GitHub 获取项目时，先下载 LoRA 权重**：权重不随仓库分发，请到 [Releases](https://github.com/JustJry/PantryLens/releases/latest) 下载 `adapter_model.safetensors`（约 132 MB），放入 `adapters/qwen3_vl_4b_lora_best_ep2.0/` 目录（与 `adapter_config.json` 同目录）。使用已附带权重的完整 ZIP 部署包时可跳过这一步。
+3. 准备 **64 位 Python 3.12**（也支持 3.11）和 curl。可从 [Python 官网](https://www.python.org/downloads/) 安装 Python，Windows 安装时勾选 `Add python.exe to PATH`。Linux 还需要对应版本的 venv 模块。
+4. 按下表启动。首次运行会在当前目录创建独立的 `.venv` 环境、安装依赖、校验 LoRA 并下载约 **8.9 GB** 的官方基座。请保持联网，预留约 20 GB 可用磁盘空间，安装 CUDA 依赖时可能需要更多。
+5. 看到「PantryLens 已就绪」后，浏览器会打开 [http://127.0.0.1:7860/](http://127.0.0.1:7860/)。也可以手动访问这个地址。**使用期间请保持启动窗口开启**。
 
 | 电脑 | 启动方式 | 结束使用 |
 | --- | --- | --- |
