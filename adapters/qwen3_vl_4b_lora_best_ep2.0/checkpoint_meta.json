@@ -1,0 +1,11 @@
+{
+  "step": 682,
+  "epoch": 2.0,
+  "loss": 8e-06,
+  "lr": 0.0,
+  "grad_norm": 0.0004,
+  "elapsed_s": 3350.45,
+  "peak_vram_mb": 17770.9,
+  "tag": "ep2.0",
+  "lora_scope": "llm"
+}

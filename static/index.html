@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9f5">
+  <title>PantryLens · 水果外观检测</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M3 12h18"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h5m4-4v5l3.3 2"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 0 1 5.8 1c-.2 2-2.9 2.2-2.9 4M12 17h.01" /></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.6"/><path d="m3.5 19 5.2-5.3q1-1 2.2 0l1.5 1.4 4.2-4.2q1-1 2.2 0l2.5 2.6"/></symbol>
+  <symbol id="report" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="2.7"/><rect x="8" y="2" width="8" height="5" rx="2" fill="white"/><path d="m8.5 14 2.4 2.5 5-5"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6.5 18.5a4.9 4.9 0 0 1-.98-9.7 6.65 6.65 0 0 1 12.98.45 4.65 4.65 0 0 1-.7 9.25M12 21V10m-4 4 4-4 4 4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4 3 9 4c0 8-1.5 12-9 16C4.5 18 3 14 3 6q5-1 9-4Z"/><path d="M12 9v4m0 3h.01"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M5 6l1.1 13a2 2 0 0 0 2 2h7.8a2 2 0 0 0 2-2L19 6m-10 0V3h6v3m-5 4v7m4-7v7"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#detect"><img src="/static/logo.svg" alt="">PantryLens</a>
+    <nav aria-label="主导航">
+      <a href="#detect" aria-current="page"><svg><use href="#scan"/></svg>水果检测</a>
+      <a href="#records"><svg><use href="#history"/></svg>检测记录</a>
+    </nav>
+    <div class="tools">
+      <button id="guide" aria-label="使用指南"><svg><use href="#help"/></svg><span>使用指南</span></button>
+      <span id="status" role="status">连接中</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="detector">
+    <section class="banner">
+      <div class="intro">
+        <h1>水果外观检测<svg viewBox="0 0 38 39" aria-hidden="true"><path d="m5 16 6-12m4 19 15-11m-9 21 13-1" fill="none" stroke="#ffb21d" stroke-width="5" stroke-linecap="round"/></svg></h1>
+        <p><span>上传一张照片，识别水果种类，判断外观新鲜度。</span><span class="compact">上传照片，查看苹果、香蕉或橙子的外观状态。</span></p>
+        <ul class="fruits" aria-label="支持的水果">
+          <li><svg viewBox="0 0 28 28"><path d="M14 10Q14 5 11 3" fill="none" stroke="#684327" stroke-width="2"/><path d="M15 7q2-7 9-5-2 6-9 5" fill="#54a849"/><path d="M14 9C1 3-1 18 9 26c2 1 4-.4 5-.4s4 1.4 6 .4C29 17 27 3 14 9" fill="#f6513f"/><path d="M7 15q0-3 3-4" stroke="white" stroke-width="2" fill="none"/></svg>苹果</li>
+          <li><svg viewBox="0 0 28 28"><path d="M2 20Q18 21 19 8l-1-4 4-1 2 6C30 23 11 30 2 22Z" fill="#f8ae17"/><path d="M1 20Q17 17 19 8l-1-4 4-1 1 6Q20 25 2 22Z" fill="#ffdc36"/><path d="m18 4 4-1M2 21l1 1" stroke="#805329" stroke-width="2.8"/></svg>香蕉</li>
+          <li><svg viewBox="0 0 28 28"><circle cx="14" cy="16" r="11" fill="#ff981d"/><path d="M14 7Q12 0 5 2q1 6 9 5" fill="#469647"/><path d="M14 7Q16 0 24 3q-3 6-10 4" fill="#65b84a"/><path d="M7 15q0-3 3-4" stroke="#ffea98" fill="none" stroke-width="2"/></svg>橙子</li>
+        </ul>
+      </div>
+      <img class="orchard" src="/static/orchard.svg" alt="">
+    </section>
+    <div class="panels">
+      <section class="card upload">
+        <div class="section-head">
+          <h2><svg><use href="#picture"/></svg>上传图片</h2>
+          <button id="clear" class="text-button" hidden><svg><use href="#x"/></svg>移除图片</button>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button id="drop" type="button" aria-label="选择要检测的图片">
+          <span id="invitation">
+            <span class="upload-icon"><svg><use href="#cloud"/></svg></span>
+            <strong><b>点击上传</b> 或拖拽图片到这里</strong>
+            <small>支持 JPG、PNG、WebP，最大 10 MB</small>
+          </span>
+          <img id="preview" alt="待检测的水果照片" hidden>
+          <span id="replace" hidden>更换图片</span>
+        </button>
+        <p id="error" role="alert" hidden></p>
+        <div class="examples"><span>试试示例</span><div id="samples"></div></div>
+        <button class="primary" id="run"><svg><use href="#scan"/></svg><span>开始检测</span></button>
+      </section>
+      <section class="card output" id="output">
+        <div class="section-head">
+          <h2><svg><use href="#report"/></svg>检测结果</h2>
+          <span id="elapsed"></span>
+        </div>
+        <div class="result-area" aria-live="polite" aria-atomic="true">
+          <div id="waiting">
+            <img src="/static/lens.svg" alt="">
+            <h3>等待检测</h3>
+            <p>上传图片并点击「开始检测」查看结果</p>
+          </div>
+          <div id="result" hidden>
+            <div class="fields">
+              <div><span>水果类别</span><strong id="fruit"></strong></div>
+              <div><span>外观状态</span><strong id="state"></strong></div>
+            </div>
+            <div class="score">
+              <div><span>模型置信度</span><strong id="confidence"></strong></div>
+              <div class="track"><div id="bar"></div></div>
+            </div>
+            <div class="review-row"><span id="review-text"></span><button class="text-button" id="review">人工核验</button></div>
+          </div>
+        </div>
+        <aside class="notice"><svg><use href="#shield"/></svg><span></span></aside>
+      </section>
+    </div>
+  </div>
+  <section hidden id="records" class="card">
+    <div class="section-head"><h1>检测记录</h1><button class="text-button" id="clean"><svg><use href="#trash"/></svg>清空记录</button></div>
+    <p>当前浏览器保留最近 20 次检测的缩略图和结果。</p>
+    <div id="list"></div>
+    <div class="empty">
+      <img src="/static/lens.svg" alt="">
+      <h3>暂无检测记录</h3><a href="#detect" class="primary">去检测</a>
+    </div>
+    <aside class="notice"><svg><use href="#shield"/></svg><span></span></aside>
+  </section>
+  <footer>
+    <span><svg><use href="#lock"/></svg>服务器不留存上传的图片</span>
+    <span><svg><use href="#cpu"/></svg><span id="model"></span></span>
+  </footer>
+</main>
+<dialog id="help-dialog" aria-labelledby="guide-title">
+  <div class="section-head"><h2 id="guide-title">使用指南</h2><button data-close aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <ol>
+    <li><strong>选一张清晰的照片</strong><p>每次只拍一种水果，尽量让果皮和斑点清晰可见。支持苹果、香蕉和橙子，其他物体也可能被归入其中一类。</p></li>
+    <li><strong>点击「开始检测」</strong><p>可从相册上传、拖入或粘贴图片，也可以选一张实拍示例。单张图片限 10 MB、2400 万像素以内。</p></li>
+    <li><strong>对照实物核验</strong><p>置信度是模型生成标签的未校准概率，高分也可能误判。点击「人工核验」可确认或修正记录，模型原始结果会一并保留。</p></li>
+  </ol>
+  <p>最近 20 次检测的缩略图和结果保存在此浏览器，可在「检测记录」中删除。</p>
+  <button class="primary" data-close>知道了</button>
+</dialog>
+<dialog id="review-dialog" aria-labelledby="review-title">
+  <div class="section-head"><h2 id="review-title">人工核验</h2><button data-close aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <img id="review-photo" alt="核验照片">
+  <p id="prediction"></p>
+  <form id="review-form">
+    <label>水果类别<select name="fruit" required><option value="">请选择</option><option value="apple">苹果</option><option value="banana">香蕉</option><option value="orange">橙子</option></select></label>
+    <label>外观状态<select name="state" required><option value="">请选择</option><option value="fresh">新鲜</option><option value="rotten">腐坏</option></select></label>
+    <button class="primary"><svg><use href="#check"/></svg>保存核验结果</button>
+  </form>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">清空检测记录？</h2>
+  <p>此浏览器中的检测记录和核验结果将被删除，无法恢复。</p>
+  <div class="choices"><button data-close>取消</button><button id="remove" class="primary">确认删除</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
